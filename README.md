@@ -1,4 +1,4 @@
-# Smart Automotive Diagnostic & IoT Logger
+# OBD-II / CAN Asset Tracker
 
 ## Overview
 A professional embedded system that reads OBD-II vehicle data using **STM32**, processes it, and sends it via **ESP32** to a mobile app or server, with live display on OLED/LCD. Designed for automotive diagnostics, predictive maintenance, and IoT integration.
