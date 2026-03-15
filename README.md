@@ -17,17 +17,41 @@ A professional embedded system that reads OBD-II vehicle data using **STM32**, p
 - Dashboard (web or mobile) for visualization.
 
 ---
+# STM32 CAN Asset Tracker - Components List
 
-## Hardware
-- **STM32 Board**: STM32F103 / STM32F4 series.
-- **ESP32 Board**: for Wi-Fi/Bluetooth communication.
-- **Display**: OLED or LCD.
-- **Sensors**: DHT11, MQ gas sensor, optional motion/vibration sensor.
-- **CAN Interface**: MCP2515 module or ELM327 cable for OBD-II.
-- **Extras**: Buzzer, LED, resistors, wiring.
-- **Optional**: GPS module for location logging.
+## 1. Main Microcontroller
+- STM32F7 / STM32H7 (or STM32F4 for a budget version)
+  - Features: Cortex-M7, built-in CAN, UART/SPI/I2C, sufficient memory
 
----
+## 2. CAN Module (if MCU lacks built-in CAN)
+- MCP2515 CAN Controller
+- SN65HVD230 CAN Transceiver
+
+## 3. GPS Module
+- u-blox NEO-M9N or NEO-M8N
+  - Provides: Latitude, Longitude, Altitude, Speed, Heading
+
+## 4. Data Storage
+- SD Card Module (SPI interface)
+
+## 5. Display
+- Budget: OLED 0.96" or 1.3" (I2C or SPI)
+- Professional: TFT 2.4" – 3.5" (SPI)
+- Optional: ePaper for low power
+
+## 6. Internet Connectivity (Optional for Cloud)
+- ESP32 as Wi-Fi bridge for MQTT / Cloud
+
+## 7. Additional Components
+- Buzzer for alerts
+- LED for status indication
+- Breadboard or custom PCB
+- OBD-II Cable / Connector for vehicle CAN
+
+## 8. Power Supply
+- Li-Ion Battery 3.7V + Charging Module
+- Or Vehicle Power with 5V / 3.3V Voltage Regulator
+
 
 ## Wiring & PCB
 - STM32 connects to OBD-II and sensors.
